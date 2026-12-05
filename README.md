@@ -1,0 +1,46 @@
+# BioLern – Der Mensch: Informationssysteme
+
+Webbasierte Lern-App (deutschsprachige UI) zu den Kapiteln 6, 7, 10 und 11 des
+Biologiebuchs. Läuft komplett im Browser ohne Backend – einfach `index.html` öffnen
+(auch über `file://` möglich, da keine `fetch`-Aufrufe verwendet werden).
+
+## Funktionen
+
+- **Themenauswahl** als erste Ansicht – jedes Thema liegt in einem eigenen Verzeichnis
+- **3 Fragetypen:**
+  1. `label` – Abbildung beschriften (Begriff-Chips auf nummerierte Hotspots klicken)
+  2. `text` – Freitext-Frage mit Musterlösung und Selbstbewertung
+  3. `mc` – Multiple-Choice mit sofortigem Feedback
+- **Ergebnisanzeige** mit animiertem Punktekreis, Count-up, Sternen und Konfetti
+
+## Aufbau
+
+```
+bio-lernapp/
+├── index.html                  # lädt assets/app.js + alle topics/*/topic.js
+├── assets/
+│   ├── style.css
+│   └── app.js                  # kompletter App-Kern (Registry, Quiz-Logik, Animation)
+└── topics/                     # ein Verzeichnis pro Thema
+    ├── hormone/topic.js        # Hormone und Hormondrüsen (Kap. 6)
+    ├── blutzucker/topic.js     # Blutzucker-Regulation (Kap. 7)
+    ├── pubertaet/topic.js      # Pubertät und Geschlechtsentwicklung (Kap. 10)
+    └── menstruationszyklus/topic.js  # Der Menstruationszyklus (Kap. 11)
+```
+
+## Neues Thema hinzufügen
+
+1. Neues Verzeichnis `topics/<name>/` anlegen
+2. Datei `topics/<name>/topic.js` mit `window.LERNAPP.registerTopic({...})` erstellen
+3. Ein `<script src="topics/<name>/topic.js"></script>` in `index.html` eintragen
+
+### Frageformate
+
+```js
+{ type: "mc",    title: "…", options: ["…","…"], correct: 0, explanation: "…" }
+{ type: "text",  title: "…", instruction: "…", modelAnswer: "…" }
+{ type: "label", title: "…", instruction: "…",
+  svg: "<svg …>…<g class='hs' data-id='x'><circle class='marker' …/><text>1</text></g>…</svg>",
+  hotspots: [{ id: "x", answer: "Begriff" }],
+  terms: ["Begriff", "…"] }
+```

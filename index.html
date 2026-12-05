@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BioLern – Der Mensch: Informationssysteme</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="app-header">
+  <h1>🧬 BioLern</h1>
+  <p class="subtitle">Der Mensch: Informationssysteme</p>
+</header>
+
+<main id="app">
+  <!-- Ansicht 1: Themenauswahl -->
+  <section id="view-topics" class="view"></section>
+
+  <!-- Ansicht 2: Quiz -->
+  <section id="view-quiz" class="view hidden"></section>
+
+  <!-- Ansicht 3: Ergebnis -->
+  <section id="view-result" class="view hidden"></section>
+</main>
+
+<canvas id="confetti-canvas"></canvas>
+
+<!-- App-Kern zuerst (definiert window.LERNAPP), dann ein Thema = ein eigenes Verzeichnis unter topics/ mit einer topic.js -->
+<script src="assets/app.js"></script>
+<script src="topics/hormone/topic.js"></script>
+<script src="topics/blutzucker/topic.js"></script>
+<script src="topics/pubertaet/topic.js"></script>
+<script src="topics/menstruationszyklus/topic.js"></script>
+</body>
+</html>
