@@ -245,12 +245,31 @@
   function renderLabel(card, q) {
     var fb = feedbackNode(card);
     var stage = el("div", "label-stage");
-    var wrap = el("div", "label-svg-wrap");
+    var wrap = el("div", q.image ? "label-img-wrap" : "label-svg-wrap");
+    var svg = null;
 
-    var holder = document.createElement("div");
-    holder.innerHTML = q.svg;
-    var svg = holder.firstElementChild;
-    wrap.appendChild(svg);
+    if (q.image) {
+      var img = document.createElement("img");
+      img.src = q.image;
+      img.alt = q.title;
+      img.className = "label-img";
+      wrap.appendChild(img);
+      q.hotspots.forEach(function (h, i) {
+        var b = el("button", "hs-img");
+        b.type = "button";
+        b.setAttribute("data-id", h.id);
+        b.style.left = h.x + "%";
+        b.style.top = h.y + "%";
+        b.appendChild(el("span", "hs-num", String(i + 1)));
+        b.appendChild(el("span", "hs-tag", ""));
+        wrap.appendChild(b);
+      });
+    } else {
+      var holder = document.createElement("div");
+      holder.innerHTML = q.svg;
+      svg = holder.firstElementChild;
+      wrap.appendChild(svg);
+    }
     stage.appendChild(wrap);
 
     var assignments = {};   // hotspotId -> term
@@ -279,7 +298,7 @@
     card.appendChild(stage);
 
     var hsNodes = {};
-    Array.prototype.forEach.call(svg.querySelectorAll("[data-id]"), function (g) {
+    Array.prototype.forEach.call(stage.querySelectorAll("[data-id]"), function (g) {
       var id = g.getAttribute("data-id");
       hsNodes[id] = g;
       g.addEventListener("click", function () {
@@ -308,18 +327,23 @@
     });
 
     function updateTags() {
-      Array.prototype.forEach.call(svg.querySelectorAll("[data-id]"), function (g) {
+      Array.prototype.forEach.call(stage.querySelectorAll("[data-id]"), function (g) {
         var id = g.getAttribute("data-id");
-        var old = g.querySelector(".hs-label-tag");
-        if (old) old.remove();
-        if (assignments[id]) {
-          var t = document.createElementNS("http://www.w3.org/2000/svg", "text");
-          t.setAttribute("x", g.getAttribute("data-lx") || g.querySelector("circle").getAttribute("cx"));
-          t.setAttribute("y", (parseFloat(g.querySelector("circle").getAttribute("cy")) + 30).toString());
-          t.setAttribute("class", "hs-label-tag");
-          t.setAttribute("fill", "#1d4ed8");
-          t.textContent = assignments[id];
-          g.appendChild(t);
+        if (q.image) {
+          var tag = g.querySelector(".hs-tag");
+          tag.textContent = assignments[id] || "";
+        } else {
+          var old = g.querySelector(".hs-label-tag");
+          if (old) old.remove();
+          if (assignments[id]) {
+            var t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+            t.setAttribute("x", g.querySelector("circle").getAttribute("cx"));
+            t.setAttribute("y", (parseFloat(g.querySelector("circle").getAttribute("cy")) + 30).toString());
+            t.setAttribute("class", "hs-label-tag");
+            t.setAttribute("fill", "#1d4ed8");
+            t.textContent = assignments[id];
+            g.appendChild(t);
+          }
         }
       });
     }

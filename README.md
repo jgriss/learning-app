@@ -40,6 +40,12 @@ bio-lernapp/
 { type: "mc",    title: "…", options: ["…","…"], correct: 0, explanation: "…" }
 { type: "text",  title: "…", instruction: "…", modelAnswer: "…" }
 { type: "label", title: "…", instruction: "…",
+  // Variante A: Bilddatei (z. B. aus dem Buch, Labels entfernt) + Hotspots in Prozent
+  image: "topics/<name>/images/bild.jpg",
+  hotspots: [{ id: "x", answer: "Begriff", x: 43, y: 9 }],
+  terms: ["Begriff", "…"] }
+// Variante B: inline SVG
+{ type: "label", title: "…",
   svg: "<svg …>…<g class='hs' data-id='x'><circle class='marker' …/><text>1</text></g>…</svg>",
   hotspots: [{ id: "x", answer: "Begriff" }],
   terms: ["Begriff", "…"] }

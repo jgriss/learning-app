@@ -9,38 +9,18 @@ window.LERNAPP.registerTopic({
       type: "label",
       title: "Beschrifte die Hormondrüsen des Menschen",
       instruction: "Klicke zuerst einen Begriff an und danach die passende nummerierte Stelle in der Abbildung. Klicke eine Stelle ohne ausgewählten Begriff an, um eine Beschriftung zu entfernen.",
-      svg: '<svg viewBox="0 0 400 640" xmlns="http://www.w3.org/2000/svg">' +
-        '<g fill="#e0eaff" stroke="#7aa5f8" stroke-width="3">' +
-        '<ellipse cx="200" cy="52" rx="36" ry="44"/>' +
-        '<rect x="186" y="92" width="28" height="22" rx="8"/>' +
-        '<path d="M148 118 Q200 102 252 118 L264 210 Q268 280 252 335 L148 335 Q132 280 136 210 Z"/>' +
-        '<rect x="106" y="122" width="26" height="185" rx="13" transform="rotate(6 119 130)"/>' +
-        '<rect x="268" y="122" width="26" height="185" rx="13" transform="rotate(-6 281 130)"/>' +
-        '<rect x="152" y="330" width="42" height="250" rx="17"/>' +
-        '<rect x="206" y="330" width="42" height="250" rx="17"/>' +
-        '</g>' +
-        '<g fill="#e11d48">' +
-        '<circle cx="174" cy="288" r="4"/><circle cx="226" cy="288" r="4"/>' +
-        '<circle cx="188" cy="322" r="4"/><circle cx="212" cy="322" r="4"/>' +
-        '</g>' +
-        '<g class="hs" data-id="zirbeldruese"><circle class="marker" cx="200" cy="45" r="13"/><text x="200" y="50">1</text></g>' +
-        '<g class="hs" data-id="hypophyse"><circle class="marker" cx="200" cy="68" r="13"/><text x="200" y="73">2</text></g>' +
-        '<g class="hs" data-id="schilddruese"><circle class="marker" cx="200" cy="103" r="13"/><text x="200" y="108">3</text></g>' +
-        '<g class="hs" data-id="thymusdruese"><circle class="marker" cx="200" cy="148" r="13"/><text x="200" y="153">4</text></g>' +
-        '<g class="hs" data-id="bauchspeicheldruese"><circle class="marker" cx="200" cy="245" r="13"/><text x="200" y="250">5</text></g>' +
-        '<g class="hs" data-id="nebenniere"><circle class="marker" cx="200" cy="288" r="13"/><text x="200" y="293">6</text></g>' +
-        '<g class="hs" data-id="keimdruesen"><circle class="marker" cx="200" cy="322" r="13"/><text x="200" y="327">7</text></g>' +
-        '</svg>',
+      image: "topics/hormone/images/hormondruesen.jpg",
       hotspots: [
-        { id: "zirbeldruese", answer: "Zirbeldrüse" },
-        { id: "hypophyse", answer: "Hypophyse" },
-        { id: "schilddruese", answer: "Schilddrüse" },
-        { id: "thymusdruese", answer: "Thymusdrüse" },
-        { id: "bauchspeicheldruese", answer: "Bauchspeicheldrüse (Langerhans-Inseln)" },
-        { id: "nebenniere", answer: "Nebennieren" },
-        { id: "keimdruesen", answer: "Keimdrüsen (Eierstöcke/Hoden)" }
+        { id: "zirbeldruese", answer: "Zirbeldrüse", x: 43, y: 9 },
+        { id: "hypophyse", answer: "Hypophyse (Hirnanhangdrüse)", x: 43, y: 14 },
+        { id: "schilddruese", answer: "Schilddrüse", x: 43, y: 20 },
+        { id: "thymusdruese", answer: "Thymusdrüse", x: 43, y: 31 },
+        { id: "bauchspeicheldruese", answer: "Bauchspeicheldrüse (Langerhans-Inseln)", x: 43, y: 54 },
+        { id: "nebenniere", answer: "Nebennieren", x: 50, y: 61 },
+        { id: "hoden", answer: "Hoden", x: 43, y: 78 },
+        { id: "eierstoecke", answer: "Eierstöcke", x: 90, y: 78 }
       ],
-      terms: ["Zirbeldrüse", "Hypophyse", "Schilddrüse", "Thymusdrüse", "Bauchspeicheldrüse (Langerhans-Inseln)", "Nebennieren", "Keimdrüsen (Eierstöcke/Hoden)"]
+      terms: ["Zirbeldrüse", "Hypophyse (Hirnanhangdrüse)", "Schilddrüse", "Thymusdrüse", "Bauchspeicheldrüse (Langerhans-Inseln)", "Nebennieren", "Hoden", "Eierstöcke"]
     },
     {
       type: "mc",
