@@ -350,10 +350,37 @@
       });
     }
 
+    function resetAssignments() {
+      assignments = {};
+      termByHotspot = {};
+      selectedTerm = null;
+      Object.keys(hsNodes).forEach(function (id) {
+        hsNodes[id].classList.remove("assigned", "correct-hs", "wrong-hs");
+      });
+      Array.prototype.forEach.call(pool.children, function (c) {
+        c.classList.remove("used", "selected");
+      });
+      updateTags();
+    }
+
     var checkBtn = el("button", "btn", "Antwort prüfen");
+    var resetBtn = el("button", "btn secondary", "↺ Zurücksetzen");
+    var skipBtn = el("button", "btn secondary", "Überspringen ⤼");
     var nextBtn = nextButton();
     nextBtn.style.display = "none";
-    addButtonRow(card, [checkBtn, nextBtn]);
+    addButtonRow(card, [checkBtn, resetBtn, skipBtn, nextBtn]);
+
+    resetBtn.addEventListener("click", function () {
+      if (state.answered) return;
+      resetAssignments();
+    });
+
+    skipBtn.addEventListener("click", function () {
+      if (state.answered) return;
+      state.index++;
+      if (state.index >= state.order.length) renderResult();
+      else renderQuestion();
+    });
 
     checkBtn.addEventListener("click", function () {
       if (state.answered) return;
@@ -379,6 +406,8 @@
         : "✘ Nicht alle Zuordnungen stimmen. Richtig wäre: " +
           hotspots.map(function (h) { return h.answer; }).join(", ") + ".";
       checkBtn.style.display = "none";
+      resetBtn.style.display = "none";
+      skipBtn.style.display = "none";
       nextBtn.style.display = "";
     });
   }
