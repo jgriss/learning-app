@@ -275,6 +275,44 @@ textarea.answer-input:focus { outline: none; border-color: var(--primary); }
   white-space: nowrap;
   pointer-events: none;
 }
+.label-svg-wrap.static .hs { cursor: default; }
+.hs-dot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+  display: flex; align-items: center; justify-content: center;
+  pointer-events: none;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.3);
+}
+.fill-fields { display: flex; flex-direction: column; gap: 0.6rem; width: 100%; max-width: 460px; }
+.fill-row { display: flex; align-items: center; gap: 0.6rem; }
+.fill-num {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.fill-input {
+  flex: 1;
+  font: inherit;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  padding: 0.55rem 0.8rem;
+}
+.fill-input:focus { outline: none; border-color: var(--primary); }
+.fill-row.correct .fill-num { background: var(--correct); }
+.fill-row.correct .fill-input { border-color: var(--correct); background: #f0fdf4; }
+.fill-row.wrong .fill-num { background: var(--wrong); }
+.fill-row.wrong .fill-input { border-color: var(--wrong); background: #fef2f2; }
 .term-pool { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
 .term-chip {
   font: inherit;

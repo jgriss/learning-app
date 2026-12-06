@@ -22,6 +22,7 @@
 
   var TYPE_LABELS = {
     label: "Abbildung beschriften",
+    fill: "Skizze ausfüllen",
     text: "Freitext-Frage",
     mc: "Multiple Choice"
   };
@@ -105,6 +106,7 @@
     if (q.type === "mc") renderMc(card, q);
     else if (q.type === "text") renderText(card, q);
     else if (q.type === "label") renderLabel(card, q);
+    else if (q.type === "fill") renderFill(card, q);
 
     view.appendChild(card);
     showView("view-quiz");
@@ -376,6 +378,90 @@
         ? "✔ Alles richtig beschriftet!"
         : "✘ Nicht alle Zuordnungen stimmen. Richtig wäre: " +
           hotspots.map(function (h) { return h.answer; }).join(", ") + ".";
+      checkBtn.style.display = "none";
+      nextBtn.style.display = "";
+    });
+  }
+
+  /* ---------- Skizze ausfüllen (nummerierte Markierungen + Textfelder) ---------- */
+  function normAnswer(s) {
+    return (s || "").toLowerCase()
+      .replace(/[^\p{L}\p{N} ]/gu, " ")
+      .replace(/\s+/g, " ").trim();
+  }
+
+  function renderFill(card, q) {
+    var fb = feedbackNode(card);
+    var stage = el("div", "label-stage");
+    var wrap = el("div", q.image ? "label-img-wrap" : "label-svg-wrap");
+
+    if (q.image) {
+      var img = document.createElement("img");
+      img.src = q.image;
+      img.alt = q.title;
+      img.className = "label-img";
+      wrap.appendChild(img);
+      q.hotspots.forEach(function (h, i) {
+        var dot = el("span", "hs-dot", String(i + 1));
+        dot.style.left = h.x + "%";
+        dot.style.top = h.y + "%";
+        wrap.appendChild(dot);
+      });
+    } else {
+      var holder = document.createElement("div");
+      holder.innerHTML = q.svg;
+      wrap.appendChild(holder.firstElementChild);
+      wrap.classList.add("static");
+    }
+    stage.appendChild(wrap);
+    card.appendChild(stage);
+
+    var list = el("div", "fill-fields");
+    var inputs = {};
+    q.hotspots.forEach(function (h, i) {
+      var row = el("div", "fill-row");
+      row.setAttribute("data-id", h.id);
+      row.appendChild(el("span", "fill-num", String(i + 1)));
+      var inp = el("input", "fill-input");
+      inp.type = "text";
+      inp.placeholder = "Name eintragen …";
+      inputs[h.id] = { input: inp, row: row };
+      row.appendChild(inp);
+      list.appendChild(row);
+    });
+    card.appendChild(list);
+
+    var checkBtn = el("button", "btn", "Antwort prüfen");
+    var nextBtn = nextButton();
+    nextBtn.style.display = "none";
+    addButtonRow(card, [checkBtn, nextBtn]);
+
+    checkBtn.addEventListener("click", function () {
+      if (state.answered) return;
+      var allCorrect = true;
+      var empty = false;
+      q.hotspots.forEach(function (h) {
+        var entry = inputs[h.id];
+        var val = normAnswer(entry.input.value);
+        if (!val) empty = true;
+        var accepted = [h.answer].concat(h.alternatives || []).map(normAnswer);
+        var ok = accepted.indexOf(val) !== -1;
+        if (!ok) allCorrect = false;
+        entry.row.classList.add(ok ? "correct" : "wrong");
+        entry.row.classList.remove(ok ? "wrong" : "correct");
+      });
+      if (empty) {
+        fb.className = "feedback show bad";
+        fb.textContent = "Bitte fülle zuerst alle Felder aus.";
+        return;
+      }
+      state.answered = true;
+      if (allCorrect) state.score++;
+      fb.className = "feedback show " + (allCorrect ? "ok" : "bad");
+      fb.textContent = allCorrect
+        ? "✔ Alles richtig eingetragen!"
+        : "✘ Nicht alle Eingaben stimmen. Richtig wäre: " +
+          q.hotspots.map(function (h) { return h.answer; }).join(", ") + ".";
       checkBtn.style.display = "none";
       nextBtn.style.display = "";
     });

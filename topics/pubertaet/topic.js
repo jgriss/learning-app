@@ -6,9 +6,9 @@ window.LERNAPP.registerTopic({
   description: "Wie steuern Hormone die Pubertät? Geschlechtshormone, LH/FSH, Rückkopplung und Intergeschlechtlichkeit.",
   questions: [
     {
-      type: "label",
+      type: "fill",
       title: "Beschrifte die Hormonkaskade der Pubertät",
-      instruction: "Klicke zuerst einen Begriff an und danach die passende nummerierte Stelle in der Kaskade.",
+      instruction: "Trage für jede nummerierte Stelle in der Skizze den passenden Begriff in das Textfeld unten ein.",
       svg: '<svg viewBox="0 0 520 430" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">' +
         '<defs><marker id="arr2" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#64748b"/></marker></defs>' +
         '<g font-size="14" text-anchor="middle">' +
@@ -37,11 +37,10 @@ window.LERNAPP.registerTopic({
       hotspots: [
         { id: "zwischenhirn", answer: "Zwischenhirn" },
         { id: "hypophyse", answer: "Hypophyse" },
-        { id: "lh_fsh", answer: "LH und FSH" },
-        { id: "keimdruesen", answer: "Keimdrüsen" },
-        { id: "geschlechtshormone", answer: "Geschlechtshormone (Testosteron/Östrogen)" }
-      ],
-      terms: ["Zwischenhirn", "Hypophyse", "LH und FSH", "Keimdrüsen", "Geschlechtshormone (Testosteron/Östrogen)"]
+        { id: "lh_fsh", answer: "LH und FSH", alternatives: ["LH/FSH", "FSH und LH", "Luteinisierendes und follikelstimulierendes Hormon"] },
+        { id: "keimdruesen", answer: "Keimdrüsen", alternatives: ["Hoden und Eierstöcke", "Eierstöcke und Hoden"] },
+        { id: "geschlechtshormone", answer: "Geschlechtshormone", alternatives: ["Testosteron und Östrogen", "Testosteron/Östrogen", "Geschlechtshormone (Testosteron/Östrogen)"] }
+      ]
     },
     {
       type: "mc",

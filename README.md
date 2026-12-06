@@ -7,10 +7,11 @@ Biologiebuchs. Läuft komplett im Browser ohne Backend – einfach `index.html` 
 ## Funktionen
 
 - **Themenauswahl** als erste Ansicht – jedes Thema liegt in einem eigenen Verzeichnis
-- **3 Fragetypen:**
+- **4 Fragetypen:**
   1. `label` – Abbildung beschriften (Begriff-Chips auf nummerierte Hotspots klicken)
-  2. `text` – Freitext-Frage mit Musterlösung und Selbstbewertung
-  3. `mc` – Multiple-Choice mit sofortigem Feedback
+  2. `fill` – Skizze mit nummerierten Markierungen ausfüllen (Textfelder unten, automatische Auswertung)
+  3. `text` – Freitext-Frage mit Musterlösung und Selbstbewertung
+  4. `mc` – Multiple-Choice mit sofortigem Feedback
 - **Ergebnisanzeige** mit animiertem Punktekreis, Count-up, Sternen und Konfetti
 
 ## Aufbau
@@ -49,4 +50,10 @@ bio-lernapp/
   svg: "<svg …>…<g class='hs' data-id='x'><circle class='marker' …/><text>1</text></g>…</svg>",
   hotspots: [{ id: "x", answer: "Begriff" }],
   terms: ["Begriff", "…"] }
+
+// Skizze ausfüllen: nummerierte Markierungen + Textfelder (Auto-Auswertung)
+{ type: "fill", title: "…", instruction: "…",
+  image: "topics/<name>/images/bild.jpg",   // oder svg: "<svg …>…</svg>"
+  hotspots: [{ id: "x", answer: "Begriff", x: 44, y: 23, // x/y nur bei image nötig
+               alternatives: ["andere Schreibweise"] }] }
 ```
