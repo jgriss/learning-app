@@ -18,10 +18,11 @@ Biologiebuchs. Läuft komplett im Browser ohne Backend – einfach `index.html` 
 
 ```
 bio-lernapp/
-├── index.html                  # lädt assets/app.js + alle topics/*/topic.js
+├── index.html                  # lädt assets/app.js + alle topics/*/topic.js + assets/categories.js
 ├── assets/
 │   ├── style.css
-│   └── app.js                  # kompletter App-Kern (Registry, Quiz-Logik, Animation)
+│   ├── app.js                  # kompletter App-Kern (Registry, Quiz-Logik, Animation)
+│   └── categories.js           # Kategorien (oberste Ebene): Kategorie -> Themen
 └── topics/                     # ein Verzeichnis pro Thema
     ├── hormone/topic.js        # Hormone und Hormondrüsen (Kap. 6)
     ├── blutzucker/topic.js     # Blutzucker-Regulation (Kap. 7)
@@ -29,11 +30,13 @@ bio-lernapp/
     └── menstruationszyklus/topic.js  # Der Menstruationszyklus (Kap. 11)
 ```
 
-## Neues Thema hinzufügen
+## Neues Thema / neue Kategorie hinzufügen
 
 1. Neues Verzeichnis `topics/<name>/` anlegen
 2. Datei `topics/<name>/topic.js` mit `window.LERNAPP.registerTopic({...})` erstellen
 3. Ein `<script src="topics/<name>/topic.js"></script>` in `index.html` eintragen
+4. Thema-ID in `assets/categories.js` bei der passenden Kategorie in `topicIds` eintragen
+5. Neue Kategorie: `window.LERNAPP.registerCategory({ id, title, emoji, description, topicIds: [...] })` in `assets/categories.js`
 
 ### Frageformate
 

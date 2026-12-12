@@ -5,14 +5,19 @@
   "use strict";
 
   var topics = [];
+  var categories = [];
 
   window.LERNAPP = {
     registerTopic: function (topic) {
       topics.push(topic);
+    },
+    registerCategory: function (category) {
+      categories.push(category);
     }
   };
 
   var state = {
+    category: null,
     topic: null,
     order: [],
     index: 0,
@@ -54,13 +59,44 @@
     window.scrollTo(0, 0);
   }
 
-  /* ---------- Ansicht 1: Themenauswahl ---------- */
+  /* ---------- Ansicht 1: Kategorieauswahl ---------- */
+  function renderCategories() {
+    var view = $("#view-topics");
+    view.innerHTML = "";
+    view.appendChild(el("h2", "section-title", "Wähle eine Kategorie"));
+    var grid = el("div", "topic-grid");
+    categories.forEach(function (cat) {
+      var card = el("button", "topic-card category-card");
+      card.appendChild(el("div", "emoji", cat.emoji || "📚"));
+      card.appendChild(el("h3", null, cat.title));
+      card.appendChild(el("p", null, cat.description || ""));
+      card.appendChild(el("span", "count",
+        cat.topicIds.length + " Themen"));
+      card.addEventListener("click", function () {
+        state.category = cat;
+        renderTopics();
+      });
+      grid.appendChild(card);
+    });
+    view.appendChild(grid);
+    showView("view-topics");
+  }
+
+  /* ---------- Ansicht 2: Themenauswahl innerhalb der Kategorie ---------- */
   function renderTopics() {
     var view = $("#view-topics");
     view.innerHTML = "";
-    view.appendChild(el("h2", "section-title", "Wähle ein Thema zum Üben"));
+    var back = el("button", "btn secondary", "← Alle Kategorien");
+    back.style.marginBottom = "1rem";
+    back.addEventListener("click", renderCategories);
+    view.appendChild(back);
+    view.appendChild(el("h2", "section-title",
+      (state.category ? state.category.title + " – " : "") + "Wähle ein Thema zum Üben"));
     var grid = el("div", "topic-grid");
-    topics.forEach(function (topic) {
+    var catTopics = topics.filter(function (t) {
+      return !state.category || state.category.topicIds.indexOf(t.id) !== -1;
+    });
+    catTopics.forEach(function (topic) {
       var card = el("button", "topic-card");
       card.appendChild(el("div", "emoji", topic.emoji || "📖"));
       card.appendChild(el("h3", null, topic.title));
@@ -89,6 +125,9 @@
     view.innerHTML = "";
 
     var top = el("div", "quiz-top");
+    if (state.category) {
+      top.appendChild(el("div", "quiz-counter", state.category.title));
+    }
     var track = el("div", "progress-track");
     var fill = el("div", "progress-fill");
     fill.style.width = (state.index / state.order.length * 100) + "%";
@@ -542,8 +581,11 @@
     again.addEventListener("click", function () { startQuiz(state.topic); });
     var topicsBtn = el("button", "btn secondary", "Anderes Thema wählen");
     topicsBtn.addEventListener("click", renderTopics);
+    var catsBtn = el("button", "btn secondary", "Andere Kategorie");
+    catsBtn.addEventListener("click", renderCategories);
     row.appendChild(again);
     row.appendChild(topicsBtn);
+    row.appendChild(catsBtn);
     card.appendChild(row);
 
     view.appendChild(card);
@@ -608,5 +650,5 @@
   }
 
   /* ---------- Start ---------- */
-  document.addEventListener("DOMContentLoaded", renderTopics);
+  document.addEventListener("DOMContentLoaded", renderCategories);
 })();
