@@ -11,13 +11,15 @@ window.LERNAPP.registerTopic({
       instruction: "Klicke zuerst einen Begriff an und danach die passende nummerierte Stelle im Zyklus-Schema (idealisierter 28-Tage-Zyklus).",
       image: "topics/menstruationszyklus/images/zyklus.jpg",
       hotspots: [
-        { id: "menstruation", answer: "Menstruation (Tag 1–5)", x: 30, y: 89 },
-        { id: "follikelphase", answer: "Follikelphase", x: 30, y: 32 },
-        { id: "eisprung", answer: "Eisprung (ca. Tag 14)", x: 41, y: 30 },
-        { id: "gelbkörperphase", answer: "Gelbkörperphase (ca. Tag 15–28)", x: 51, y: 34 },
-        { id: "fruchtbar", answer: "Fruchtbarer Zeitraum (ca. 6 Tage)", x: 59, y: 88 }
+        { id: "menstruation", answer: "Menstruation", x: 50, y: 87 },
+        { id: "follikelphase", answer: "Follikelphase", x: 15, y: 5 },
+        { id: "eisprung", answer: "Eisprung", x: 28, y: 28 },
+        { id: "gelbkörperphase", answer: "Gelbkörperphase", x: 37, y: 5 },
+        { id: "fruchtbar", answer: "Fruchtbarer Zeitraum", x: 64, y: 87 },
+        { id: "aufbau", answer: "Aufbauphase", x: 12, y: 69 },
+        { id: "abbau", answer: "Abbauphase (Menstruation)", x: 57, y: 69 }
       ],
-      terms: ["Menstruation (Tag 1–5)", "Follikelphase", "Eisprung (ca. Tag 14)", "Gelbkörperphase (ca. Tag 15–28)", "Fruchtbarer Zeitraum (ca. 6 Tage)"]
+      terms: ["Menstruation", "Follikelphase", "Eisprung", "Gelbkörperphase", "Fruchtbarer Zeitraum", "Aufbauphase", "Abbauphase (Menstruation)"]
     },
     {
       type: "mc",

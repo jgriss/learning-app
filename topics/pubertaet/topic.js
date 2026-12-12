@@ -13,20 +13,20 @@ window.LERNAPP.registerTopic({
         '<defs><marker id="arr2" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#64748b"/></marker></defs>' +
         '<g font-size="14" text-anchor="middle">' +
         '<rect x="140" y="15" width="240" height="52" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>' +
-        '<text x="260" y="47" fill="#4c1d95" font-weight="700">Zwischenhirn</text>' +
+        '<text x="260" y="47" fill="#4c1d95" font-weight="700">(Teil des Gehirns)</text>' +
         '<line x1="260" y1="67" x2="260" y2="97" stroke="#64748b" stroke-width="2" marker-end="url(#arr2)"/>' +
         '<rect x="140" y="99" width="240" height="52" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>' +
-        '<text x="260" y="131" fill="#1e3a8a" font-weight="700">Hypophyse</text>' +
+        '<text x="260" y="131" fill="#1e3a8a" font-weight="700">(Drüse)</text>' +
         '<line x1="260" y1="151" x2="260" y2="181" stroke="#64748b" stroke-width="2" marker-end="url(#arr2)"/>' +
         '<rect x="110" y="183" width="300" height="52" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>' +
-        '<text x="260" y="215" fill="#92400e" font-weight="700">LH und FSH ins Blut</text>' +
+        '<text x="260" y="215" fill="#92400e" font-weight="700">Hormone ins Blut</text>' +
         '<line x1="260" y1="235" x2="260" y2="265" stroke="#64748b" stroke-width="2" marker-end="url(#arr2)"/>' +
         '<rect x="140" y="267" width="240" height="52" rx="12" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>' +
-        '<text x="260" y="299" fill="#831843" font-weight="700">Keimdrüsen (Hoden / Eierstöcke)</text>' +
+        '<text x="260" y="299" fill="#831843" font-weight="700">(Hoden / Eierstöcke)</text>' +
         '<line x1="260" y1="319" x2="260" y2="349" stroke="#64748b" stroke-width="2" marker-end="url(#arr2)"/>' +
         '<rect x="110" y="351" width="300" height="52" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>' +
-        '<text x="260" y="374" fill="#14532d" font-weight="700">Geschlechtshormone</text>' +
-        '<text x="260" y="393" fill="#14532d">Testosteron / Östrogen / Progesteron</text>' +
+        '<text x="260" y="374" fill="#14532d" font-weight="700"></text>' +
+        '<text x="260" y="393" fill="#14532d">(Testosteron / Östrogen / Progesteron)</text>' +
         '</g>' +
         '<g class="hs" data-id="zwischenhirn"><circle class="marker" cx="260" cy="41" r="13"/><text x="260" y="46">1</text></g>' +
         '<g class="hs" data-id="hypophyse"><circle class="marker" cx="260" cy="125" r="13"/><text x="260" y="130">2</text></g>' +
@@ -38,8 +38,8 @@ window.LERNAPP.registerTopic({
         { id: "zwischenhirn", answer: "Zwischenhirn" },
         { id: "hypophyse", answer: "Hypophyse" },
         { id: "lh_fsh", answer: "LH und FSH", alternatives: ["LH/FSH", "FSH und LH", "Luteinisierendes und follikelstimulierendes Hormon"] },
-        { id: "keimdruesen", answer: "Keimdrüsen", alternatives: ["Hoden und Eierstöcke", "Eierstöcke und Hoden"] },
-        { id: "geschlechtshormone", answer: "Geschlechtshormone", alternatives: ["Testosteron und Östrogen", "Testosteron/Östrogen", "Geschlechtshormone (Testosteron/Östrogen)"] }
+        { id: "keimdruesen", answer: "Keimdrüsen", alternatives: ["Keimdrüse", "Hoden und Eierstöcke", "Eierstöcke und Hoden"] },
+        { id: "geschlechtshormone", answer: "Geschlechtshormone", alternatives: ["Geschlechtshormon", "Testosteron und Östrogen", "Testosteron/Östrogen", "Geschlechtshormone (Testosteron/Östrogen)"] }
       ]
     },
     {
