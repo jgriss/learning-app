@@ -12,5 +12,5 @@ window.LERNAPP.registerCategory({
   title: "Tobias Chemie 4 - 1",
   emoji: "⚗️",
   description: "Teststoff Chemie 4C (18.12.): Dichte, Physik/Chemie, Atombau, Periodensystem, Elemente.",
-  topicIds: ["dichte", "physik-chemie", "atombau", "periodensystem", "elemente"]
+  topicIds: ["dichte", "physik-chemie", "atombau", "periodensystem", "elemente", "elemente-alle"]
 });
