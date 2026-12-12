@@ -11,16 +11,17 @@ window.LERNAPP.registerTopic({
       instruction: "Klicke zuerst einen Begriff an und danach die passende nummerierte Stelle in der Abbildung. Klicke eine Stelle ohne ausgewählten Begriff an, um eine Beschriftung zu entfernen.",
       image: "topics/hormone/images/hormondruesen.jpg",
       hotspots: [
-        { id: "zirbeldruese", answer: "Zirbeldrüse", x: 43, y: 9 },
-        { id: "hypophyse", answer: "Hypophyse (Hirnanhangdrüse)", x: 43, y: 14 },
-        { id: "schilddruese", answer: "Schilddrüse", x: 43, y: 20 },
-        { id: "thymusdruese", answer: "Thymusdrüse", x: 43, y: 31 },
-        { id: "bauchspeicheldruese", answer: "Bauchspeicheldrüse (Langerhans-Inseln)", x: 43, y: 54 },
+        { id: "zirbeldruese", answer: "Zirbeldrüse", x: 10, y: 14 },
+        { id: "hypophyse", answer: "Hypophyse (Hirnanhangdrüse)", x: 50, y: 14 },
+        { id: "schilddruese", answer: "Schilddrüse", x: 50, y: 25 },
+        { id: "thymusdruese", answer: "Thymusdrüse", x: 50, y: 37 },
+        { id: "bauchspeicheldruese", answer: "Bauchspeicheldrüse (Langerhans-Inseln)", x: 50, y: 50 },
         { id: "nebenniere", answer: "Nebennieren", x: 50, y: 61 },
-        { id: "hoden", answer: "Hoden", x: 43, y: 78 },
-        { id: "eierstoecke", answer: "Eierstöcke", x: 90, y: 78 }
+        { id: "eierstoecke", answer: "Eierstöcke", x: 57, y: 70 },
+        { id: "hoden", answer: "Hoden", x: 42, y: 78 },
+        { id: "zirbeldruese_2", answer: "Zirbeldrüse (2)", x: 92, y: 8 },
       ],
-      terms: ["Zirbeldrüse", "Hypophyse (Hirnanhangdrüse)", "Schilddrüse", "Thymusdrüse", "Bauchspeicheldrüse (Langerhans-Inseln)", "Nebennieren", "Hoden", "Eierstöcke"]
+      terms: ["Zirbeldrüse", "Hypophyse (Hirnanhangdrüse)", "Schilddrüse", "Thymusdrüse", "Bauchspeicheldrüse (Langerhans-Inseln)", "Nebennieren", "Hoden", "Eierstöcke", "Zirbeldrüse (2)"]
     },
     {
       type: "mc",
